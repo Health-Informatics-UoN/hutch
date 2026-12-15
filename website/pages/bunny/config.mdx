@@ -1,3 +1,4 @@
+import { Callout } from "nextra/components";
 import { Mandatory } from "../../components/Mandatory";
 
 # Configuration
@@ -122,6 +123,20 @@ Bunny can connect to databases Trino, though this functionality is untested.
 - Rounding defaults to ON with a value of 10 such that results are returned to the nearest 10.
 
 Read more about [disclosure controls](/concepts/disclosure_controls).
+
+## Persisting Query Results
+
+Bunny can optionally store the people matched by each availability query in the OMOP CDM `cohort_definition` and `cohort` tables, giving Data Custodians an audit trail behind each count returned. The researcher receives no additional data.
+
+| Name                      | Type      | Description                                                                                       | Default |
+|---------------------------|-----------|---------------------------------------------------------------------------------------------------|---------|
+| `PERSIST_RESULTS_ENABLED` | `boolean` | Enable persisting availability query results to the OMOP `cohort` and `cohort_definition` tables | `false` |
+
+<Callout type="warning">
+  This feature requires **OMOP CDM 5.4 or above**, the `cohort` and `cohort_definition` tables must exist in the configured schema, and the database user needs `INSERT` permission on them. Not supported on DuckDB, Snowflake or Trino.
+</Callout>
+
+Read more about [persisting query results](/concepts/persisting_results).
 
 ## Polling
 
